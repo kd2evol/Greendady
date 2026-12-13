@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenDaddy | Your Final Year Project Partner</title>
+<meta name="claude:search" content="Website for GreenDaddy, a final-year academic project support and technical mentoring company. Visitors browse services, project domains and the process, then send an enquiry. Green and white technology startup design.">
+<meta name="description" content="Final year project guidance, technical mentoring, documentation and implementation support for students.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+<style>
+:root{--d:#004D32;--g:#168B35;--l:#72C92A;--bg:#F5FAF5;--card:#fff;--ink:#0d2b1f;--head:#004D32;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#061a12;--card:#0c281c;--ink:#dcefe2;--head:#a9e879}}
+:root[data-theme=dark]{--bg:#061a12;--card:#0c281c;--ink:#dcefe2;--head:#a9e879}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;color:var(--head);line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}h3{font-size:1.1rem;margin:12px 0 6px}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);box-shadow:0 2px 16px #004d3218}
+nav{display:flex;align-items:center;gap:22px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.3rem Sora,sans-serif;color:var(--head);margin-right:auto}
+#menu{display:flex;gap:20px;align-items:center;font-weight:500}#menu a[aria-current]{color:var(--g);box-shadow:0 2px var(--l)}
+#tog{display:none;background:none;border:0;color:var(--head);font-size:1.6rem}
+.btn{display:inline-block;background:linear-gradient(110deg,var(--d),var(--g));color:#fff!important;border:0;border-radius:99px;padding:12px 24px;font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.alt{background:none;border:2px solid var(--g);color:var(--head)!important}
+.page{display:none;padding:64px 0;min-height:65vh}.page.on{display:block;animation:in .5s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 28px #004d3214;transition:transform .25s;display:flex;flex-direction:column;align-items:flex-start}
+.card:hover{transform:translateY(-5px)}.card p{flex:1}.card a{color:var(--g);font-weight:700;margin-top:12px}
+svg.lucide{width:30px;height:30px;color:var(--g);stroke-width:1.6}
+.art{position:relative;background:radial-gradient(circle at 80% 10%,#72C92A88,transparent 50%),linear-gradient(140deg,#004D32,#168B35);border-radius:28px;padding:48px 24px}
+.code{background:#ffffff18;border:1px solid #fff4;backdrop-filter:blur(8px);border-radius:14px;padding:20px;color:#fff;font:14px/2 ui-monospace,monospace;white-space:pre-wrap}
+.f{position:absolute;background:#fff;border-radius:14px;padding:9px;display:flex;animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-12px)}}
+.words{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:56px;font:800 clamp(1.8rem,5vw,3.2rem) Sora,sans-serif;color:var(--head)}
+.words span{animation:gl 4.5s infinite}.words span:nth-child(2){animation-delay:1.5s}.words span:nth-child(3){animation-delay:3s}@keyframes gl{15%{color:var(--l)}35%{color:var(--head)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chips a{border:1px solid var(--g);border-radius:99px;padding:6px 16px}
+.time{list-style:none;padding:0;margin-top:28px;max-width:700px}
+.time li{position:relative;padding:0 0 32px 76px}.time li:before{content:"";position:absolute;left:25px;top:0;bottom:0;width:3px;background:linear-gradient(var(--l),var(--g))}.time li:last-child:before{display:none}
+.time b{position:absolute;left:0;width:54px;height:54px;border-radius:50%;background:var(--d);color:#fff;display:grid;place-items:center;font-family:Sora,sans-serif;z-index:1}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:500;font-size:.9rem;display:block}.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #168b3555;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+#status{font-weight:700}
+footer{background:#004D32;color:#e8f6ec;padding:48px 0 90px}footer h3{color:#fff}footer a{display:block}
+#wa{position:fixed;right:18px;bottom:0;margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;background:#168B35}
+@media(max-width:850px){.two,form{grid-template-columns:1fr}#tog{display:block}#menu{display:none;width:100%;flex-direction:column;align-items:flex-start;padding-bottom:18px}#menu.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+
+<body>
+<header><nav class="w" aria-label="Main">
+<a class="logo" href="#home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#004D32"/><path d="M8 27C7 13 17 7 29 8c1 13-7 21-18 18L22 15" fill="#72C92A" stroke="#fff" stroke-width="2"/></svg>GreenDaddy</a>
+<button id="tog" aria-label="Menu" aria-expanded="false">☰</button>
+<div id="menu"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#domains">Project Domains</a><a href="#process">Our Process</a><a href="#contact">Contact</a><a class="btn" href="#contact">Start Your Project</a></div>
+</nav></header>
+<main class="w">
+<section class="page" id="home"><div class="two"><div>
+<h1>Your Final Year Project Partner</h1>
+<p style="margin-top:18px;font-size:1.15rem">From innovative ideas to successful implementation, we guide your academic journey with expert project support and technical mentoring.</p>
+<div class="row"><a class="btn" href="#services">Explore Our Services</a><a class="btn alt" href="#contact">Start Your Project</a></div></div>
+<div class="art" aria-hidden="true"><div class="code">idea = "your project"
+plan(idea)
+model = develop(idea)
+test(model)
+✓ ready to present</div>
+<span class="f" style="top:12px;left:12px"><i data-lucide="brain-circuit"></i></span><span class="f" style="top:22px;right:16px;animation-delay:1s"><i data-lucide="code-xml"></i></span><span class="f" style="bottom:10px;right:40px;animation-delay:2s"><i data-lucide="cpu"></i></span></div></div>
+<p class="words"><span>Plan.</span><span>Develop.</span><span>Excel.</span></p>
+<div class="row"><a class="btn alt" href="#why">Why choose GreenDaddy?</a></div></section>
+
+<section class="page" id="about"><h2>Empowering Students Through Innovation</h2>
+<p style="max-width:70ch">GreenDaddy is a student-focused partner for final-year project support and technical mentoring. We help you turn an academic idea into a practical project through technical guidance, development assistance, documentation and implementation support.</p>
+<div class="grid" data-cards="target|Our Mission|Help students build practical projects they understand and can explain.;eye|Our Vision|A generation of graduates who turn ideas into working solutions with confidence.;route|Our Approach|Listen first, plan clearly, build in stages and teach as we go."></div>
+<div class="row"><a class="btn" href="#why">Why Choose GreenDaddy?</a></div></section>
+
+<section class="page" id="services"><h2>Our Services</h2><p>Support from the first idea to the final review.</p>
+<div class="grid" data-link="Enquire Now" data-cards="graduation-cap|Final Year Project Support|Structured help across every stage of your academic project.;users|Project Guidance & Mentoring|Mentor sessions to shape your scope and clear your doubts.;file-text|Documentation & Report Assistance|Guidance on report structure, diagrams and presentation of your work.;wrench|Technical Support|Help with setup, debugging and integration.;rocket|Live Project Ideas & Implementation|Practical problem ideas and support to build them."></div>
+<h3 style="margin-top:36px">Technical domains</h3><div class="chips" id="chips"></div></section>
+
+<section class="page" id="domains"><h2>Project Domains</h2><p>The examples below are sample ideas to spark yours. They are not completed GreenDaddy projects.</p>
+<div class="grid" data-link="Enquire Now" data-cards="brain-circuit|Artificial Intelligence & Machine Learning|Sample idea: crop disease detection from leaf photos.;globe|Web Application Development|Sample idea: campus event booking portal.;terminal|Python-Based Projects|Sample idea: resume screening assistant.;cpu|IoT-Based Projects|Sample idea: smart irrigation monitor.;chart-column|Data Science|Sample idea: student performance dashboard.;cloud|Cloud Computing|Sample idea: secure file sharing service.;layers|Full Stack Development|Sample idea: placement tracking system."></div></section>
+
+<section class="page" id="process"><h2>Our Process</h2><ol class="time" id="steps"></ol><a class="btn" href="#contact">Start Your Project</a></section>
+
+<section class="page" id="why"><h2>Why Choose GreenDaddy?</h2>
+<div class="grid" data-cards="heart-handshake|Student-Focused Guidance|Advice paced around your syllabus and deadlines.;users|Technical Mentoring|Learn the reasoning behind each decision.;hammer|Practical Learning|Build and test real working parts.;layers|Multiple Technology Domains|From web and Python to AI and IoT.;file-text|Project Documentation Support|Keep your report in step with your build.;circle-check|End-to-End Project Assistance|Support from idea to final delivery."></div></section>
+
+<section class="page" id="contact"><h2>Let’s Build Your Project Together!</h2><div class="two" style="align-items:start;margin-top:24px">
+<form id="form" class="card" style="display:grid">
+<label>Student Name<input name="Student Name" required autocomplete="name"></label>
+<label>Email Address<input name="email" type="email" required autocomplete="email"></label>
+<label>Mobile Number<input name="Mobile Number" type="tel" required pattern="[+0-9 ()-]{10,16}" autocomplete="tel"></label>
+<label>College Name<input name="College Name" required></label>
+<label>Department<input name="Department" required></label>
+<label>Project Domain<select name="Project Domain" id="dom" required><option value="">Choose a domain</option></select></label>
+<label class="full">Message<textarea name="Message" rows="4" required></textarea></label>
+<input type="text" name="_honey" style="display:none" tabindex="-1">
+<button class="btn full" id="send">Submit Enquiry</button>
+<p class="full" id="status" role="status"></p></form>
+<div><h3>Contact information</h3><p>Phone: <a href="tel:+919876543210">+91 98765 43210</a><br>Email: <a href="mailto:infogreendaddy@gmail.com">infogreendaddy@gmail.com</a><br>Website: www.greendaddy.com<br>Location: Your College, Your City</p></div></div></section>
+</main>
+<footer><div class="w"><h3>GreenDaddy – Your Final Year Project Partner</h3><p>Plan • Develop • Excel<br>Turn Your Ideas into Innovation... with GreenDaddy.</p>
+<div class="grid"><div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About</a><a href="#process">Our Process</a><a href="#why">Why GreenDaddy</a></div>
+<div><h3>Our Services</h3><a href="#services">Project Support</a><a href="#services">Mentoring</a><a href="#services">Documentation</a><a href="#services">Technical Support</a></div>
+<div><h3>Contact Information</h3><a href="mailto:infogreendaddy@gmail.com">Email: infogreendaddy@gmail.com</a><a href="tel:+919876543210">Phone: +91 98765 43210</a><p>Website: www.greendaddy.com</p></div></div>
+<p style="margin-top:28px">© <span id="yr"></span> GreenDaddy. All rights reserved.</p></div></footer>
+<button id="wa" class="btn">WhatsApp</button>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<script>
+// Set to the confirmed number, digits only, e.g. "91XXXXXXXXXX"
+const WA_NUMBER="";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$$('[data-cards]').forEach(g=>g.innerHTML=g.dataset.cards.split(';').map(c=>{const[i,t,p]=c.split('|');return `<article class="card"><i data-lucide="${i}"></i><h3>${t}</h3><p>${p}</p>${g.dataset.link?`<a href="#contact">${g.dataset.link}</a>`:''}</article>`}).join(''));
+const domains=['Web Development','Artificial Intelligence','Machine Learning','Internet of Things (IoT)','Python Development','Database Management','Full Stack Development','Data Science','Cloud Computing','Other'];
+$('#chips').innerHTML=domains.slice(0,7).map(d=>`<a href="#contact">${d}</a>`).join('');
+domains.forEach(d=>$('#dom').add(new Option(d)));
+$('#steps').innerHTML=['Understand Your Idea|Share your interests, syllabus needs and deadline.','Plan Your Project|Agree on scope, milestones and deliverables.','Select Technologies|Choose tools that fit the problem and your skills.','Develop & Implement|Build in stages with mentor feedback.','Testing & Validation|Check results, fix issues and record evidence.','Documentation & Final Delivery|Complete the report and prepare your demo.'].map((s,i)=>{const[t,p]=s.split('|');return `<li><b>0${i+1}</b><h3>${t}</h3><p>${p}</p></li>`}).join('');
+if(window.lucide)lucide.createIcons();
+$('#yr').textContent=new Date().getFullYear();
+function route(){let id=location.hash.slice(1),p=document.getElementById(id);if(!p||!p.classList.contains('page'))id='home';
+$$('.page').forEach(s=>s.classList.toggle('on',s.id===id));
+$$('#menu a:not(.btn)').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const names={about:'About Us',services:'Our Services',domains:'Project Domains',process:'Our Process',why:'Why Choose Us',contact:'Contact Us'};
+document.title=names[id]?names[id]+' | GreenDaddy':'GreenDaddy | Your Final Year Project Partner';
+$('#menu').classList.remove('open');$('#tog').setAttribute('aria-expanded',false);scrollTo({top:0})}
+addEventListener('hashchange',route);route();
+$('#tog').onclick=()=>$('#tog').setAttribute('aria-expanded',$('#menu').classList.toggle('open'));
+$('#wa').onclick=()=>{if(WA_NUMBER)window.open('https://wa.me/'+WA_NUMBER,'_blank','noopener');else{location.hash='contact';$('#status').textContent='WhatsApp is not set up yet. Please call or email us.'}};
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#status'),b=$('#send'),data=Object.fromEntries(new FormData(f));
+if(data._honey)return;b.disabled=true;s.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/infogreendaddy@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New project enquiry'})});
+const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;s.textContent='Enquiry sent to GreenDaddy.';f.reset()}
+catch{const body=Object.entries(data).filter(([k])=>k!=='_honey').map(([k,v])=>k+': '+v).join('\n');
+s.innerHTML='Your enquiry was not sent. <a style="text-decoration:underline">Send it with your email app instead</a>.';
+s.querySelector('a').href='mailto:infogreendaddy@gmail.com?subject=Project%20enquiry&body='+encodeURIComponent(body)}
+b.disabled=false};
+</script></body></html>
