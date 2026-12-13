@@ -107,6 +107,7 @@ test(model)
 <p style="margin-top:28px">© 2024 GreenDaddy. All rights reserved.</p></div></footer>
 <button id="wa" class="btn">WhatsApp</button>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Set to the confirmed number, digits only, e.g. "91XXXXXXXXXX"
 const WA_NUMBER="916369112415";
@@ -127,12 +128,39 @@ $('#menu').classList.remove('open');$('#tog').setAttribute('aria-expanded',false
 addEventListener('hashchange',route);route();
 $('#tog').onclick=()=>$('#tog').setAttribute('aria-expanded',$('#menu').classList.toggle('open'));
 $('#wa').onclick=()=>{if(WA_NUMBER)window.open('https://wa.me/'+WA_NUMBER,'_blank','noopener');else{location.hash='contact';$('#status').textContent='WhatsApp is not set up yet. Please call or email us.'}};
-$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#status'),b=$('#send'),data=Object.fromEntries(new FormData(f));
-if(data._honey)return;b.disabled=true;s.textContent='Sending…';
-try{const r=await fetch('https://formsubmit.co/ajax/infogreendaddy@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New project enquiry'})});
-const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;s.textContent='Enquiry sent to GreenDaddy.';f.reset()}
-catch{const body=Object.entries(data).filter(([k])=>k!=='_honey').map(([k,v])=>k+': '+v).join('\n');
-s.innerHTML='Your enquiry was not sent. <a style="text-decoration:underline">Send it with your email app instead</a>.';
-s.querySelector('a').href='mailto:infogreendaddy@gmail.com?subject=Project%20enquiry&body='+encodeURIComponent(body)}
-b.disabled=false};
+// Supabase project connection. The URL must be the project root, not the /rest/v1 endpoint.
+const SUPABASE_URL='https://yyaxikxcipalcqwyqsee.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_h2t1iykfo72mr8ZflNSuxA_YuikNgRH';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,s=$('#status'),b=$('#send'),data=Object.fromEntries(new FormData(f));
+  // Quietly discard bot submissions caught by the hidden honeypot field.
+  if(data._honey)return;
+  b.disabled=true;
+  s.textContent='Sending your enquiry…';
+  s.style.color='';
+  try{
+    const {error}=await supabaseClient.from('student_enquiries').insert([{
+      student_name:String(data['Student Name']||'').trim(),
+      email:String(data.email||'').trim(),
+      mobile:String(data['Mobile Number']||'').trim(),
+      college_name:String(data['College Name']||'').trim(),
+      department:String(data.Department||'').trim(),
+      project_domain:String(data['Project Domain']||'').trim(),
+      message:String(data.Message||'').trim()
+    }]);
+    if(error)throw error;
+    s.textContent='Thank you! Your enquiry has been submitted successfully. GreenDaddy will contact you soon.';
+    s.style.color='var(--g)';
+    f.reset();
+  }catch(error){
+    console.error('GreenDaddy enquiry submission failed:',error);
+    s.textContent='Sorry, your enquiry could not be submitted. Please try again or email infogreendaddy@gmail.com.';
+    s.style.color='#c0392b';
+  }finally{
+    b.disabled=false;
+  }
+};
 </script></body></html>
