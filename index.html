@@ -128,10 +128,14 @@ $('#menu').classList.remove('open');$('#tog').setAttribute('aria-expanded',false
 addEventListener('hashchange',route);route();
 $('#tog').onclick=()=>$('#tog').setAttribute('aria-expanded',$('#menu').classList.toggle('open'));
 $('#wa').onclick=()=>{if(WA_NUMBER)window.open('https://wa.me/'+WA_NUMBER,'_blank','noopener');else{location.hash='contact';$('#status').textContent='WhatsApp is not set up yet. Please call or email us.'}};
-// Supabase project connection. The URL must be the project root, not the /rest/v1 endpoint.
-const SUPABASE_URL='https://yyaxikxcipalcqwyqsee.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_h2t1iykfo72mr8ZflNSuxA_YuikNgRH';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+// Supabase project connection
+const SUPABASE_URL = 'https://yyaxikxcipalcqwyqsee.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_h2t1iykfo72mr8ZflNSuxA_YuikNgRH';
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
 
 $('#form').onsubmit=async e=>{
   e.preventDefault();
